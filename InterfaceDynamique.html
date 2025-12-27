@@ -1,0 +1,77 @@
+<h3>Ex 5: Carousel</h3>
+<img id="imgCarousel" src="https://via.placeholder.com/150/0000FF/808080?text=Image1" width="150">
+<br>
+<button onclick="changeImg(-1)">Précédent</button>
+<button onclick="changeImg(1)">Suivant</button>
+
+<h3>Ex 6: Menu Déroulant</h3>
+<div onclick="toggleMenu()" style="cursor:pointer; font-weight:bold;">Titre du Menu (cliquez-moi)</div>
+<div id="menuContenu" style="display:none; padding-left:20px;">
+    <p>Option 1</p>
+    <p>Option 2</p>
+</div>
+
+<h3>Ex 7: Timer</h3>
+<p>Temps écoulé : <span id="timer">0</span> secondes</p>
+
+<h3>Ex 10: Modal</h3>
+<button onclick="openModal()">Ouvrir Modal</button>
+<div id="maModal" style="display:none; position:fixed; top:20%; left:30%; background:grey; padding:20px; border:1px solid black;">
+    <p>Ceci est une notification.</p>
+    <button onclick="closeModal()">Fermer</button>
+</div>
+
+<h3>Ex 13: Progression</h3>
+<div style="width: 100%; background-color: #ddd;">
+  <div id="barre" style="width: 0%; height: 30px; background-color: #4CAF50; text-align: center; color: white;">0%</div>
+</div>
+<button onclick="moveBar()">Démarrer</button>
+
+<script>
+    // Ex 5
+    let index = 0;
+    const images = [
+        "https://via.placeholder.com/150/0000FF/808080?text=Image1",
+        "https://via.placeholder.com/150/FF0000/FFFFFF?text=Image2",
+        "https://via.placeholder.com/150/FFFF00/000000?text=Image3"
+    ];
+    function changeImg(dir) {
+        index += dir;
+        if (index < 0) index = images.length - 1;
+        if (index >= images.length) index = 0;
+        document.getElementById('imgCarousel').src = images[index];
+    }
+
+    // Ex 6
+    function toggleMenu() {
+        const menu = document.getElementById('menuContenu');
+        menu.style.display = menu.style.display === 'none' ? 'block' : 'none';
+    }
+
+    // Ex 7
+    let temps = 0;
+    setInterval(() => {
+        temps++;
+        document.getElementById('timer').innerText = temps;
+    }, 1000);
+
+    // Ex 10
+    function openModal() { document.getElementById('maModal').style.display = 'block'; }
+    function closeModal() { document.getElementById('maModal').style.display = 'none'; }
+
+    // Ex 13
+    function moveBar() {
+        let elem = document.getElementById("barre");
+        let width = 0;
+        let id = setInterval(frame, 50); // Vitesse de l'animation
+        function frame() {
+            if (width >= 100) {
+                clearInterval(id);
+            } else {
+                width++;
+                elem.style.width = width + '%';
+                elem.innerHTML = width * 1 + '%';
+            }
+        }
+    }
+</script>

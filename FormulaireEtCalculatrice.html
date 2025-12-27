@@ -1,0 +1,40 @@
+<div id="divEx1" style="width: 100px; height: 100px; background-color: lightblue; margin-bottom: 10px;"></div>
+<button onclick="changerCouleur()">Changer Couleur (Ex 1)</button>
+
+<p id="texteEx2">Ceci est un paragraphe à masquer/afficher.</p>
+<button id="btnEx2" onclick="toggleTexte()">Masquer</button>
+
+<div id="divEx8" style="width: 150px; height: 150px; background-color: blue; color: white; margin-top: 10px;">
+    Passez la souris ici
+</div>
+
+<script>
+    // Ex 1
+    function changerCouleur() {
+        const div = document.getElementById('divEx1');
+        // Génère une couleur aléatoire ou change simplement vers une couleur fixe
+        div.style.backgroundColor = div.style.backgroundColor === 'red' ? 'lightblue' : 'red';
+    }
+
+    // Ex 2
+    function toggleTexte() {
+        const p = document.getElementById('texteEx2');
+        const btn = document.getElementById('btnEx2');
+        if (p.style.display === 'none') {
+            p.style.display = 'block';
+            btn.textContent = 'Masquer';
+        } else {
+            p.style.display = 'none';
+            btn.textContent = 'Afficher';
+        }
+    }
+
+    // Ex 8
+    const div8 = document.getElementById('divEx8');
+    div8.addEventListener('mouseover', () => {
+        div8.style.backgroundColor = 'red'; // Changement au survol
+    });
+    div8.addEventListener('mouseout', () => {
+        div8.style.backgroundColor = 'blue'; // Retour à l'original
+    });
+</script>

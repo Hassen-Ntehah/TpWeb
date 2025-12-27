@@ -1,0 +1,58 @@
+<h3>Ex 9: To-Do List</h3>
+<input type="text" id="tacheInput" placeholder="Ajouter une tâche">
+<button onclick="ajouterTache()">Ajouter</button>
+<ul id="listeTaches"></ul>
+
+<h3>Ex 11: Filtrage Produits</h3>
+<input type="text" id="recherche" onkeyup="filtrer()" placeholder="Rechercher un produit...">
+<ul id="listeProduits">
+    <li>Ordinateur Portable</li>
+    <li>Smartphone</li>
+    <li>Casque Audio</li>
+    <li>Écran LED</li>
+    <li>Clavier Mécanique</li>
+</ul>
+
+<script>
+    // Ex 9
+    function ajouterTache() {
+        const input = document.getElementById('tacheInput');
+        const text = input.value;
+        if (text === '') return;
+
+        const li = document.createElement('li');
+        li.textContent = text + " ";
+        
+        // Bouton supprimer
+        const btnSup = document.createElement('button');
+        btnSup.textContent = "Supprimer";
+        btnSup.onclick = function() { this.parentElement.remove(); };
+
+        // Clic pour marquer comme fait
+        li.onclick = function() { 
+            if(this.style.textDecoration === 'line-through') 
+                this.style.textDecoration = 'none';
+            else 
+                this.style.textDecoration = 'line-through';
+        };
+
+        li.appendChild(btnSup);
+        document.getElementById('listeTaches').appendChild(li);
+        input.value = '';
+    }
+
+    // Ex 11
+    function filtrer() {
+        const filtre = document.getElementById('recherche').value.toUpperCase();
+        const li = document.getElementById('listeProduits').getElementsByTagName('li');
+
+        for (let i = 0; i < li.length; i++) {
+            const txt = li[i].textContent || li[i].innerText;
+            if (txt.toUpperCase().indexOf(filtre) > -1) {
+                li[i].style.display = "";
+            } else {
+                li[i].style.display = "none";
+            }
+        }
+    }
+</script>

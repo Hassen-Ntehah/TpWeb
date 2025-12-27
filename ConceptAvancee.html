@@ -1,0 +1,71 @@
+<h3 id="respText">Redimensionnez la fenêtre (Ex 12)</h3>
+
+<h3>Ex 14: Drag & Drop</h3>
+<div style="display:flex; gap:20px;">
+    <div id="div1" ondrop="drop(event)" ondragover="allowDrop(event)" style="width:150px; height:150px; border:1px solid black; padding:10px;">
+        <p>À déplacer :</p>
+        <div id="drag1" draggable="true" ondragstart="drag(event)" style="background:lightgreen; margin:5px;">Élément 1</div>
+        <div id="drag2" draggable="true" ondragstart="drag(event)" style="background:lightgreen; margin:5px;">Élément 2</div>
+    </div>
+    <div id="div2" ondrop="drop(event)" ondragover="allowDrop(event)" style="width:150px; height:150px; border:1px solid black; padding:10px;">
+        <p>Déposer ici :</p>
+    </div>
+</div>
+
+<h3>Ex 15: Thème</h3>
+<button onclick="toggleTheme()">Basculer Thème</button>
+
+<script>
+    // Ex 12
+    window.addEventListener('resize', () => {
+        const txt = document.getElementById('respText');
+        if (window.innerWidth < 600) {
+            txt.style.color = 'red';
+            txt.innerText = "Mode Mobile (< 600px)";
+        } else {
+            txt.style.color = 'black';
+            txt.innerText = "Mode Desktop (> 600px)";
+        }
+    });
+
+    // Ex 14: Drag & Drop
+    function allowDrop(ev) {
+        ev.preventDefault();
+    }
+    function drag(ev) {
+        ev.dataTransfer.setData("text", ev.target.id);
+    }
+    function drop(ev) {
+        ev.preventDefault();
+        var data = ev.dataTransfer.getData("text");
+        // Empêche de déposer dans l'élément lui-même s'il y a mauvaise manipulation
+        if(ev.target.id === 'div1' || ev.target.id === 'div2') {
+             ev.target.appendChild(document.getElementById(data));
+        }
+    }
+
+    // Ex 15: LocalStorage et Thème
+    function toggleTheme() {
+        document.body.classList.toggle('dark-mode');
+        // Sauvegarde la préférence
+        if (document.body.classList.contains('dark-mode')) {
+            localStorage.setItem('theme', 'dark');
+            document.body.style.backgroundColor = '#333';
+            document.body.style.color = '#fff';
+        } else {
+            localStorage.setItem('theme', 'light');
+            document.body.style.backgroundColor = '#fff';
+            document.body.style.color = '#000';
+        }
+    }
+
+    // Au chargement de la page, vérifier la préférence
+    window.onload = function() {
+        const theme = localStorage.getItem('theme');
+        if (theme === 'dark') {
+            document.body.classList.add('dark-mode');
+            document.body.style.backgroundColor = '#333';
+            document.body.style.color = '#fff';
+        }
+    }
+</script>
